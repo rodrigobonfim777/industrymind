@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:18
+    container_name: industrymind-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: industrymind
+      POSTGRES_PASSWORD: industrymind123
+      POSTGRES_DB: industrymind
+    ports:
+      - "5433:5432"
+    volumes:
+      - industrymind_data:/var/lib/postgresql
+
+  api:
+    build: .
+    container_name: industrymind-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: industrymind
+      PGUSER: industrymind
+      PGPASSWORD: industrymind123
+    depends_on:
+      - db
+
+volumes:
+  industrymind_data:
